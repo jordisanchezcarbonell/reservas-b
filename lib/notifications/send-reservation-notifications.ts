@@ -64,7 +64,8 @@ async function logMessage(entry: {
 }
 
 function buildManageUrl(reservation: Reservation): string | undefined {
-  const base = process.env.NEXT_PUBLIC_APP_URL;
+  const base =
+    process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL;
   if (!base) return undefined;
   return `${base.replace(/\/$/, '')}/dashboard/reservations?date=${reservation.reservation_date}#${reservation.id}`;
 }
